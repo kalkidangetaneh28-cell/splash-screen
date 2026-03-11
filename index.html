@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kal Grocery – Splash Screen</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f0e6;  /* warm neutral background */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .splash-container {
+            text-align: center;
+            max-width: 90%;
+            animation: fadeIn 2s ease-out forwards;
+        }
+        /* logo / icon */
+        .logo-icon {
+            background-color: #2b7a4b;      /* fresh green */
+            width: 140px;
+            height: 140px;
+            border-radius: 40px;             /* slightly rounded square */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 20px 30px -10px rgba(43, 122, 75, 0.3);
+            animation: popIn 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+        }
+        .logo-icon i {
+            font-size: 5rem;
+            color: white;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+        /* brand name */
+        .brand {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e2a2f;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: slideUp 0.8s 0.3s ease forwards;
+        }
+        .brand span {
+            color: #2b7a4b;
+            font-weight: 600;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: #4a6b5a;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: slideUp 0.8s 0.5s ease forwards;
+        }
+        /* loading dots */
+        .loader {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            opacity: 0;
+            animation: fadeIn 0.8s 0.8s ease forwards;
+        }
+        .dot {
+            width: 16px;
+            height: 16px;
+            background-color: #2b7a4b;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        .dot:nth-child(3) { animation-delay: 0; }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container">
+        <!-- icon with basket and leaf (using Font Awesome) -->
+        <div class="logo-icon">
+            <i class="fas fa-shopping-basket"></i>
+        </div>
+        <!-- brand name with "K" highlight -->
+        <div class="brand">
+            K<span>al</span> Grocery
+        </div>
+        <div class="tagline">
+            fresh from our family to yours
+        </div>
+        <!-- animated loading dots -->
+        <div class="loader">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+</body>
+</html>
